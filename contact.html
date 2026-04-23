@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Contact Us — Vanalok | Earth's Living Legacy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+:root{
+  --black:#080c0a;
+  --gold:#c9a84c;
+  --gold-light:#e8cc7a;
+  --ivory:#f7f3ec;
+  --ivory-dark:#ede8df;
+  --terracotta:#c4572a;
+  --charcoal:#1a1f2e;
+  --slate:#2c3347;
+  --emerald:#0e2e1f;
+  --emerald-mid:#1d5c3a;
+  --emerald-accent:#2e9460;
+  --navy:#0a1628;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--ivory);color:var(--black);overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ─── NAVBAR ─── */
+#nav{position:fixed;top:0;width:100%;z-index:999;padding:22px 56px;display:flex;align-items:center;justify-content:space-between;transition:all .5s;background:rgba(8,12,10,.92);backdrop-filter:blur(16px);}
+.logo{display:flex;align-items:center;}
+.logo img{height:90px;width:auto;object-fit:contain;}
+.logo-fallback{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;letter-spacing:3px;color:#fff;}
+.logo-fallback span{color:var(--gold);}
+.nav-menu{display:flex;align-items:center;gap:40px;}
+.nav-menu a{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.7);font-weight:400;transition:color .3s;}
+.nav-menu a:hover,.nav-menu a.active{color:var(--gold);}
+.nav-btn{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:10px 28px;border-radius:2px;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.nav-btn:hover,.nav-btn.active-btn{background:var(--gold);color:var(--black);}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;background:transparent;border:none;cursor:pointer;padding:8px;z-index:1100;}
+.nav-hamburger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;transition:transform .35s,opacity .25s;transform-origin:center;}
+.nav-hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.nav-hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+.nav-hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* ─── PAGE HERO ─── */
+.page-hero{min-height:48vh;background:linear-gradient(to right,rgba(8,12,10,.96) 50%,rgba(14,46,31,.65) 100%),url('https://images.unsplash.com/photo-1580977276076-ae4b8c219b8e?w=1600&q=80') center/cover no-repeat;display:flex;align-items:flex-end;padding:0 56px 80px;position:relative;overflow:hidden;}
+.page-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:80px;background:linear-gradient(to bottom,transparent,var(--ivory));}
+.page-hero-content{position:relative;z-index:2;max-width:640px;}
+.page-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:24px;animation:fadeUp .8s .3s ease both;}
+.page-tag::before{content:'';display:block;width:40px;height:1px;background:var(--gold);}
+.page-tag span{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);}
+.page-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,6vw,88px);color:#fff;line-height:1;font-weight:300;letter-spacing:-1px;animation:fadeUp .9s .5s ease both;}
+.page-h1 em{font-style:italic;color:var(--gold);}
+.page-sub{font-size:16px;color:rgba(255,255,255,.55);margin-top:20px;max-width:480px;line-height:1.8;animation:fadeUp .9s .7s ease both;}
+.breadcrumb{position:absolute;top:110px;left:56px;display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.35);z-index:2;animation:fadeUp .6s .2s ease both;}
+.breadcrumb a{color:rgba(255,255,255,.45);transition:color .3s;}
+.breadcrumb a:hover{color:var(--gold);}
+.breadcrumb-sep{color:rgba(255,255,255,.2);}
+
+/* ─── CONTACT MAIN ─── */
+.contact-main{padding:100px 56px;background:var(--ivory);}
+.contact-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:start;}
+
+/* ─── CONTACT INFO PANEL ─── */
+.info-panel{}
+.sec-kicker{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.sec-kicker::before{content:'';width:32px;height:1px;background:currentColor;}
+.sec-kicker span{font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:500;}
+.sec-kicker.terra{color:var(--terracotta);}
+.sec-kicker.emerald{color:var(--emerald-accent);}
+.h2-serif{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,3.5vw,54px);line-height:1.1;font-weight:300;}
+.h2-serif em{font-style:italic;}
+.info-cards{display:flex;flex-direction:column;gap:16px;margin-top:40px;}
+.info-card{display:flex;align-items:flex-start;gap:20px;padding:24px;background:var(--ivory-dark);border-radius:4px;border-left:3px solid var(--emerald-accent);transition:border-color .3s,background .3s;}
+.info-card:hover{background:#e6e1d8;border-color:var(--gold);}
+.info-icon{width:44px;height:44px;border-radius:50%;background:var(--emerald);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.info-icon svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.5;}
+.info-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#9a8f83;margin-bottom:6px;}
+.info-value{font-size:15px;color:var(--black);line-height:1.7;}
+.info-value a{color:var(--black);transition:color .3s;}
+.info-value a:hover{color:var(--emerald-accent);}
+
+/* Social strip */
+.social-strip{margin-top:40px;padding:28px;background:var(--charcoal);border-radius:4px;}
+.social-strip-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:20px;}
+.social-links{display:flex;gap:12px;flex-wrap:wrap;}
+.social-link{display:flex;align-items:center;gap:8px;padding:10px 18px;border:1px solid rgba(255,255,255,.1);border-radius:100px;font-size:12px;color:rgba(255,255,255,.6);letter-spacing:1px;transition:border-color .3s,color .3s,background .3s;}
+.social-link svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.5;}
+.social-link:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.06);}
+
+/* ─── CONTACT FORM ─── */
+.form-panel{background:#fff;border-radius:8px;padding:52px;box-shadow:0 4px 40px rgba(0,0,0,.06);}
+.form-title{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:400;color:var(--black);margin-bottom:8px;}
+.form-sub{font-size:14px;color:#9a8f83;margin-bottom:36px;line-height:1.7;}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:20px;}
+.form-group label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#7a7068;font-weight:500;}
+.form-group input,.form-group select,.form-group textarea{font-family:'DM Sans',sans-serif;font-size:14px;padding:14px 16px;border:1px solid #ddd8d0;border-radius:4px;background:var(--ivory);color:var(--black);transition:border-color .3s,box-shadow .3s;outline:none;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--emerald-accent);box-shadow:0 0 0 3px rgba(46,148,96,.1);}
+.form-group textarea{resize:vertical;min-height:120px;}
+.form-group select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;}
+.btn-submit{width:100%;padding:16px 32px;background:var(--emerald-accent);color:#fff;border:none;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;font-weight:500;cursor:pointer;transition:background .3s,transform .2s;}
+.btn-submit:hover{background:var(--emerald-mid);transform:translateY(-1px);}
+.form-success{margin-top:16px;padding:16px;background:var(--emerald-pale,#e0f0e8);border:1px solid var(--emerald-accent);border-radius:4px;font-size:14px;color:var(--emerald-mid);display:none;}
+
+/* ─── MAP SECTION ─── */
+.map-sec{padding:0 56px 100px;background:var(--ivory);}
+.map-inner{max-width:1280px;margin:0 auto;}
+.map-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:32px;}
+.map-address{font-size:14px;color:#7a7068;line-height:1.8;text-align:right;}
+.map-frame{width:100%;height:420px;border-radius:6px;overflow:hidden;border:1px solid var(--ivory-dark);box-shadow:0 4px 24px rgba(0,0,0,.07);}
+.map-frame iframe{width:100%;height:100%;border:none;display:block;}
+
+/* ─── CTA BAND ─── */
+.cta-band{background:var(--emerald);padding:80px 56px;text-align:center;}
+.cta-band-inner{max-width:640px;margin:0 auto;}
+.cta-band h2{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4vw,56px);color:#fff;font-weight:300;line-height:1.15;}
+.cta-band h2 em{font-style:italic;color:var(--gold);}
+.cta-band p{font-size:15px;color:rgba(255,255,255,.55);margin:20px 0 36px;line-height:1.8;}
+.cta-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.btn-gold{background:var(--gold);color:var(--black);padding:16px 44px;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;font-weight:500;border:none;cursor:pointer;border-radius:2px;transition:all .3s;display:inline-block;}
+.btn-gold:hover{background:var(--gold-light);}
+.btn-ghost-w{border:1px solid rgba(255,255,255,.3);color:#fff;padding:16px 44px;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;font-weight:400;cursor:pointer;border-radius:2px;transition:all .3s;display:inline-block;}
+.btn-ghost-w:hover{border-color:var(--gold);color:var(--gold);}
+
+/* ─── FOOTER ─── */
+footer{background:var(--black);padding:80px 56px 40px;}
+.footer-inner{max-width:1280px;margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:60px;padding-bottom:60px;border-bottom:1px solid rgba(255,255,255,.07);}
+.f-brand p{font-size:14px;color:rgba(255,255,255,.35);line-height:1.8;margin-top:16px;max-width:280px;}
+.f-social{display:flex;gap:12px;margin-top:24px;}
+.f-social a{width:36px;height:36px;border:1px solid rgba(255,255,255,.12);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:border-color .3s,background .3s;}
+.f-social a svg{width:14px;height:14px;stroke:rgba(255,255,255,.4);fill:none;stroke-width:1.5;}
+.f-social a:hover{border-color:var(--gold);background:rgba(201,168,76,.1);}
+.f-social a:hover svg{stroke:var(--gold);}
+.f-col h4{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:20px;}
+.f-col ul{list-style:none;}
+.f-col ul li{margin-bottom:10px;}
+.f-col ul li a{font-size:14px;color:rgba(255,255,255,.4);transition:color .3s;}
+.f-col ul li a:hover{color:var(--gold);}
+.footer-bot{display:flex;justify-content:space-between;align-items:center;padding-top:32px;}
+.footer-bot p{font-size:13px;color:rgba(255,255,255,.2);}
+.footer-bot-links{display:flex;gap:28px;}
+.footer-bot-links a{font-size:13px;color:rgba(255,255,255,.2);transition:color .3s;}
+.footer-bot-links a:hover{color:rgba(255,255,255,.5);}
+
+/* ─── SCROLL TOP ─── */
+#scrollTop{position:fixed;bottom:32px;right:32px;width:44px;height:44px;background:var(--gold);border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:800;}
+#scrollTop.visible{opacity:1;pointer-events:auto;}
+#scrollTop:hover{transform:translateY(-3px);}
+
+/* ─── MOBILE MENU ─── */
+.mobile-menu{display:flex;position:fixed;inset:0;background:linear-gradient(160deg,#06090f 0%,#0d1520 55%,#0a0e08 100%);z-index:1050;flex-direction:column;padding:0;opacity:0;visibility:hidden;pointer-events:none;transform:translateX(100%);transition:opacity .4s,transform .45s cubic-bezier(.77,0,.18,1),visibility .4s;}
+.mobile-menu.open{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(0);}
+.mm-top{padding:80px 28px 24px;flex-shrink:0;}
+.mm-gold-line{height:1px;background:linear-gradient(to right,rgba(201,168,76,.5),rgba(201,168,76,.05));}
+.mm-nav{flex:1;overflow-y:auto;display:flex;flex-direction:column;}
+.mobile-menu .mobile-nav-link{display:flex;align-items:center;padding:18px 28px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.05);transition:background .25s,padding-left .25s;}
+.mobile-menu .mobile-nav-link:hover{background:rgba(201,168,76,.05);padding-left:36px;}
+.mm-label{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:rgba(255,255,255,.85);transition:color .25s;}
+.mobile-menu .mobile-nav-link:hover .mm-label{color:var(--gold);}
+.mm-bottom{padding:24px 28px 32px;border-top:1px solid rgba(255,255,255,.06);}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  #nav{padding:18px 28px;}
+  .nav-menu{display:none;}
+  .nav-hamburger{display:flex;}
+  .page-hero,.contact-main,.map-sec,.cta-band,footer{padding-left:28px;padding-right:28px;}
+  .breadcrumb{left:28px;}
+  .contact-grid{grid-template-columns:1fr;gap:48px;}
+  .form-row-2{grid-template-columns:1fr;}
+  .form-panel{padding:32px 24px;}
+  .map-header{flex-direction:column;gap:16px;align-items:flex-start;}
+  .map-address{text-align:left;}
+  .footer-top{grid-template-columns:1fr 1fr;gap:40px;}
+  .footer-bot{flex-direction:column;gap:16px;text-align:center;}
+}
+@media(max-width:560px){
+  .footer-top{grid-template-columns:1fr;}
+  .cta-actions{flex-direction:column;align-items:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="nav">
+  <a href="index.html" class="logo">
+    <img src="https://www.vanalokcamps.com/static/images/vanalok_logo.887bc800ae91.png" alt="Vanalok" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+    <span class="logo-fallback" style="display:none;">VANA<span>LOK</span></span>
+  </a>
+  <nav class="nav-menu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="index.html#services">Services</a>
+    <a href="index.html#partners">Partners</a>
+    <a href="index.html#journal">Journal</a>
+    <a href="contact.html" class="nav-btn active-btn">Contact Us</a>
+  </nav>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══ MOBILE MENU ═══ -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mm-top"><div class="mm-gold-line"></div></div>
+  <nav class="mm-nav">
+    <a href="index.html" class="mobile-nav-link"><span class="mm-label">Home</span></a>
+    <a href="about.html" class="mobile-nav-link"><span class="mm-label">About</span></a>
+    <a href="index.html#services" class="mobile-nav-link"><span class="mm-label">Services</span></a>
+    <a href="index.html#partners" class="mobile-nav-link"><span class="mm-label">Partners</span></a>
+    <a href="index.html#journal" class="mobile-nav-link"><span class="mm-label">Journal</span></a>
+    <a href="contact.html" class="mobile-nav-link"><span class="mm-label" style="color:var(--gold);">Contact</span></a>
+  </nav>
+  <div class="mm-bottom">
+    <p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.2);"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b0d4d9c2d5d3c4dfc2f0c6d1ded1dcdfdb9ed3dfdd">[email&#160;protected]</a></p>
+  </div>
+</div>
+
+<!-- ═══ PAGE HERO ═══ -->
+<section class="page-hero">
+  <div class="breadcrumb">
+    <a href="index.html">Home</a>
+    <span class="breadcrumb-sep">›</span>
+    <span>Contact Us</span>
+  </div>
+  <div class="page-hero-content">
+    <div class="page-tag"><span>Get In Touch</span></div>
+    <h1 class="page-h1">Let's <em>connect</em></h1>
+    <p class="page-sub">Whether you are a partner, researcher, institution, or individual — we'd love to hear from you. Every conversation begins with a single step.</p>
+  </div>
+</section>
+
+<!-- ═══ CONTACT MAIN ═══ -->
+<section class="contact-main" id="contact">
+  <div class="contact-grid">
+
+    <!-- Info Panel -->
+    <div class="info-panel reveal">
+      <div class="sec-kicker terra"><span>Reach Us</span></div>
+      <h2 class="h2-serif">We are<br><em>here for you</em></h2>
+      <p style="font-size:15px;color:#7a7068;margin-top:16px;line-height:1.8;">Our team is available Monday to Saturday, 10 AM – 6 PM IST. We typically respond within 24 hours.</p>
+
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Our Office</div>
+            <div class="info-value">Vanavikas, Annex to Aranya Bhavan<br>4th Floor, 18th Cross, Malleshwaram<br>Bengaluru — 560 003, Karnataka</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.08 6.08l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Phone</div>
+            <div class="info-value">
+              <a href="tel:+919591100551">+91 9591100551</a><br>
+              <a href="tel:08029902134">080 - 29902134</a>
+            </div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Email</div>
+            <div class="info-value"><a href="/cdn-cgi/l/email-protection#e7838e958284938895a7918689868b888cc984888a"><span class="__cf_email__" data-cfemail="76121f04131502190436001718171a191d5815191b">[email&#160;protected]</span></a></div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20M12 2a15.3 15.3 0 0 0 0 20"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Website</div>
+            <div class="info-value"><a href="https://www.vanalok.com" target="_blank" rel="noopener">www.vanalok.com</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="social-strip">
+        <div class="social-strip-label">Follow us on social media</div>
+        <div class="social-links">
+          <a href="https://www.youtube.com/@vanalok1099" target="_blank" rel="noopener" class="social-link">
+            <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-1.96C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.4 19.54C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 001.94-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+            YouTube
+          </a>
+          <a href="https://www.instagram.com/vanalok_official/" target="_blank" rel="noopener" class="social-link">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-width="2"/></svg>
+            Instagram
+          </a>
+          <a href="https://www.facebook.com/p/Vanalok-100083129148974/" target="_blank" rel="noopener" class="social-link">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            Facebook
+          </a>
+          <a href="https://www.linkedin.com/company/vanalok-pvt-ltd/about/" target="_blank" rel="noopener" class="social-link">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Panel -->
+    <div class="form-panel reveal">
+      <div class="form-title">Send us a message</div>
+      <p class="form-sub">Tell us about your organisation, your goals, and how you'd like to collaborate. We'll find the right path forward together.</p>
+      <form id="contactForm" novalidate>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="cf-name">Full Name *</label>
+            <input type="text" id="cf-name" name="name" placeholder="Your full name" required/>
+          </div>
+          <div class="form-group">
+            <label for="cf-phone">Phone *</label>
+            <input type="tel" id="cf-phone" name="phone" placeholder="+91 00000 00000" required/>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="cf-email">Email Address *</label>
+            <input type="email" id="cf-email" name="email" placeholder="you@example.com" required/>
+          </div>
+          <div class="form-group">
+            <label for="cf-org">Organisation</label>
+            <input type="text" id="cf-org" name="organisation" placeholder="Your organisation"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="cf-interest">I am interested in...</label>
+          <select id="cf-interest" name="interest">
+            <option value="" disabled selected>Select an option</option>
+            <option>Becoming a Partner</option>
+            <option>Nature Interpretation / Signages</option>
+            <option>Eco-restoration / Plantation</option>
+            <option>Nature Camps / Courses</option>
+            <option>Publications / Documentation</option>
+            <option>DPRs / Green Audits</option>
+            <option>Research Collaboration</option>
+            <option>General Enquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cf-message">Message *</label>
+          <textarea id="cf-message" name="message" placeholder="Tell us more about your project or enquiry…" required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send Message →</button>
+        <div class="form-success" id="formSuccess">
+          ✅ Thank you! Your message has been sent. Our team will be in touch within 24 hours.
+        </div>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ MAP ═══ -->
+<section class="map-sec">
+  <div class="map-inner">
+    <div class="map-header reveal">
+      <div>
+        <div class="sec-kicker emerald"><span>Find Us</span></div>
+        <h2 class="h2-serif">Our <em>Location</em></h2>
+      </div>
+      <div class="map-address">
+        Vanavikas, Annex to Aranya Bhavan<br>
+        4th Floor, 18th Cross, Malleshwaram<br>
+        Bengaluru — 560 003
+      </div>
+    </div>
+    <div class="map-frame reveal">
+      <iframe src="https://maps.google.com/maps?q=Vanavikas+Building+Malleshwaram+18th+Cross+Bengaluru&t=m&z=15&output=embed&iwloc=near" title="Vanalok Office Location" aria-label="Vanalok Office Location – Malleshwaram, Bengaluru" loading="lazy" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA BAND ═══ -->
+<section class="cta-band">
+  <div class="cta-band-inner reveal">
+    <h2>Ready to work with <em>nature?</em></h2>
+    <p>Whether you're a government body, corporate, school, or individual — there is a meaningful way for you to collaborate with Vanalok.</p>
+    <div class="cta-actions">
+      <a href="#contact" class="btn-gold">Start a Conversation</a>
+      <a href="about.html" class="btn-ghost-w">Learn About Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="f-brand">
+        <a href="index.html" style="display:inline-block;margin-bottom:16px;">
+          <img src="https://www.vanalokcamps.com/static/images/vanalok_logo.887bc800ae91.png" alt="Vanalok" style="height:72px;width:auto;" onerror="this.style.display='none'"/>
+        </a>
+        <p>A nature-forward organisation dedicated to ecological restoration, biodiversity protection, and building a sustainable future where people and nature thrive together.</p>
+        <div class="f-social">
+          <a href="https://www.youtube.com/@vanalok1099" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-1.96C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.4 19.54C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 001.94-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></a>
+          <a href="https://www.instagram.com/vanalok_official/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-width="2"/></svg></a>
+          <a href="https://www.facebook.com/p/Vanalok-100083129148974/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="https://www.linkedin.com/company/vanalok-pvt-ltd/about/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+        </div>
+      </div>
+      <div class="f-col">
+        <h4>Organisation</h4>
+        <ul>
+          <li><a href="about.html">About Vanalok</a></li>
+          <li><a href="about.html#ceo">CEO Message</a></li>
+          <li><a href="about.html#team">Leadership Team</a></li>
+          <li><a href="about.html#why-us">Why Us</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="index.html#services">Nature Interpretation</a></li>
+          <li><a href="index.html#services">Eco-restoration</a></li>
+          <li><a href="index.html#services">Nature Camps</a></li>
+          <li><a href="index.html#services">Green Audits &amp; DPRs</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>Reach Us</h4>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="contact.html">Partner With Us</a></li>
+        </ul>
+        <div style="margin-top:24px;font-size:13px;color:rgba(255,255,255,.35);line-height:1.9;">
+          4th Floor, 18th Cross, Malleshwaram<br>Bengaluru — 560 003<br>
+          <a href="tel:+919591100551" style="color:rgba(255,255,255,.45);">+91 9591100551</a><br>
+          <a href="/cdn-cgi/l/email-protection#85e1ecf7e0e6f1eaf7c5f3e4ebe4e9eaeeabe6eae8" style="color:var(--gold);"><span class="__cf_email__" data-cfemail="c4a0adb6a1a7b0abb684b2a5aaa5a8abafeaa7aba9">[email&#160;protected]</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <p>© 2021–2025 Vanalok Ventures Pvt Ltd. All rights reserved.</p>
+      <div class="footer-bot-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="scrollTop" aria-label="Scroll to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--black)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script>
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+function openMenu() {
+  if(hamburger) hamburger.classList.add('open');
+  if(mobileMenu) { mobileMenu.classList.add('open'); document.body.style.overflow = 'hidden'; }
+}
+function closeMenu() {
+  if(hamburger) hamburger.classList.remove('open');
+  if(mobileMenu) { mobileMenu.classList.remove('open'); document.body.style.overflow = ''; }
+}
+
+if(hamburger) hamburger.addEventListener('click', () => {
+  mobileMenu && mobileMenu.classList.contains('open') ? closeMenu() : openMenu();
+});
+document.querySelectorAll('.mobile-nav-link').forEach(el => el.addEventListener('click', closeMenu));
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeMenu(); });
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const scrollBtn = document.getElementById('scrollTop');
+if(scrollBtn) {
+  window.addEventListener('scroll', () => scrollBtn.classList.toggle('visible', window.scrollY > 300));
+  scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
+const contactForm = document.getElementById('contactForm');
+if(contactForm) {
+  contactForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = (document.getElementById('cf-name') || {}).value || 'Friend';
+    const btn = this.querySelector('button[type="submit"]');
+    if(btn) { btn.textContent = 'Sending…'; btn.disabled = true; }
+    setTimeout(() => {
+      this.innerHTML = '<div style="text-align:center;padding:60px 20px;">'
+        + '<div style="font-family:\'Cormorant Garamond\',serif;font-size:32px;color:var(--emerald-accent);margin-bottom:16px;">Thank you, ' + name + '.</div>'
+        + '<p style="color:#6a6258;font-size:15px;line-height:1.8;">Your message has been received.<br>Our team will get back to you within 2 business days.</p>'
+        + '</div>';
+    }, 800);
+  });
+}
+</script>
+</body>
+</html>
